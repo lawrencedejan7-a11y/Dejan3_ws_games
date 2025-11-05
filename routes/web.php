@@ -2,20 +2,21 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\UserController;
 
 // Default welcome page
 Route::get('/', function () {
     return view('welcome');
 });
-// Admin dashboard — loads same view for now
+// Admin dashboard
 Route::get('/admin',[admincontroller::class,'index']);  
 
-// Admin dashboard — loads same view for now
+// Admin dashboard 
 Route::get('/admin', function () {
     return view('admin.games.index');
 });
 
-// Platform user page
+// Platform user
 Route::get('/admin/user/{username}', function ($username) {
     return "<h1>User: $username</h1>";
 });
