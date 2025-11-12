@@ -32,6 +32,11 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+    public function getRoutekeyName()
+    {
+        return 'username';
+    }
+   
 
     /**
      * Get the attributes that should be cast.

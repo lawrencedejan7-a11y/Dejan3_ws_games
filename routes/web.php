@@ -1,47 +1,30 @@
 <?php
+namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
-// Default welcome page
-Route::get('/', function () {
-    return view('welcome');
-});
-// Admin dashboard
-Route::get('/admin',[admincontroller::class,'index']);  
 
-// Admin dashboard 
-Route::get('/admin', function () {
-    return view('admin.games.index');
+// Admin main page
+Route::get('admin', function () {
+    return view('admin.index');
 });
+// route for viewing admin users
+Route::get('/admin',[AdminController::class, 'index']);
 
 // Platform user
-Route::get('/admin/user/{username}', function ($username) {
-    return "<h1>User: $username</h1>";
+Route::get('/admin/users/{username}', function ($username) {
+    return "<h1>Platform Users</h1>";
 });
 
 // All games
 Route::get('/admin/games', function () {
-    return view('admin.games.index');
+    return "<h1>Games</h1>";
 });
 
-// Individual game page
-Route::get('/admin/games/{slug}', function ($slug) {
-    return view('admin.games.index');
+// Individual game pages
+Route::get('/admin/games/{slug}', function ($game) {
+    return "<h1>Game Page</h1>";
 });
 
-// Block user
-Route::put('/admin/users/{username}/block', function ($username) {
-    return "<h1>Blocking user: $username...</h1>";
-});
-
-// Unblock user
-Route::put('/admin/users/{username}/unblock', function ($username) {
-    return "<h1>Unblocking user: $username...</h1>";
-});
-
-// Delete game
-Route::delete('/admin/games/{slug}', function ($slug) {
-    return "<h1>Deleting game: $slug...</h1>";
-});
+Route::get('/admin/users/{user}', [UserController::class, 'show']);
