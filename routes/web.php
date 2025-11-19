@@ -1,8 +1,12 @@
 <?php
-namespace App\Http\Controllers;
 
 use App\Http\Controllers\AdminController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\GameController;
+use App\Models\User;
+use App\Models\game;
+use App\Models\Score;
+use Illuminate\Support\Facades\route;
 
 
 // Admin main page
@@ -28,3 +32,8 @@ Route::get('/admin/games/{slug}', function ($game) {
 });
 
 Route::get('/admin/users/{user}', [UserController::class, 'show']);
+
+//need to import user model
+Route::get('test',function(){
+    return User::find(1)->scores;
+});

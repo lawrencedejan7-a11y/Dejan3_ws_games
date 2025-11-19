@@ -36,18 +36,32 @@ class User extends Authenticatable
     {
         return 'username';
     }
-   
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    public function games()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return $this->hasMany(Post::class,'author_id');
     }
+    // score achived by users
+    public function scores()
+    {
+        return $this->hasMany(Score::class);
+    }
+    //games played by user
+    public function playedGames()
+    {
+        return $this->belongsToMany(Games::class, 'scores')
+    }
+    
+   
+    // /**
+    //  * Get the attributes that should be cast.
+    //  *
+    //  * @return array<string, string>
+    //  */
+    // protected function casts(): array
+    // {
+    //     return [
+    //         'email_verified_at' => 'datetime',
+    //         'password' => 'hashed',
+    //     ];
+    // }
 }

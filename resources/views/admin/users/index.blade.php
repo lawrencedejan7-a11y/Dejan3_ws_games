@@ -3,7 +3,7 @@
         <th>Username</th>
         <th>Registration</th>
         <th>Lat Login</th>
-        <th>Action</th>
+
     </tr>
 </thead>
 <tbody>
