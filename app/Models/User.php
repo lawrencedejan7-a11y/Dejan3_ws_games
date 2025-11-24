@@ -32,36 +32,32 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
     public function getRoutekeyName()
     {
         return 'username';
     }
+
     public function games()
     {
         return $this->hasMany(Post::class,'author_id');
     }
+
     // score achived by users
     public function scores()
     {
         return $this->hasMany(Score::class);
     }
-    //games played by user
+    // games played by user
     public function playedGames()
     {
         return $this->belongsToMany(Games::class, 'scores')
+        ->withPivot('id','score', 'timestamp')
+        ->whereIn('scores.id', function ($query) {
+            $query->selectRaw('MAX(id)')
+                ->from('scores')
+                ->where('user_id', $this->id)
+                ->groupBy('game_id');
+         }); 
+        }
     }
-    
-   
-    // /**
-    //  * Get the attributes that should be cast.
-    //  *
-    //  * @return array<string, string>
-    //  */
-    // protected function casts(): array
-    // {
-    //     return [
-    //         'email_verified_at' => 'datetime',
-    //         'password' => 'hashed',
-    //     ];
-    // }
-}

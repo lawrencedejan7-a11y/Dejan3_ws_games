@@ -16,6 +16,8 @@
                 <div class="game-card">
                     <h3>{{ $game->title }}</h3>
                     <p>{{ $game->description }}</p>
+                    <p>Highest Score: {{ 
+                    $game->pivot->score }}
                 </div>
             @endforeach
         @endif

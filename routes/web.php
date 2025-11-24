@@ -22,9 +22,8 @@ Route::get('/admin/users/{username}', function ($username) {
 });
 
 // All games
-Route::get('/admin/games', function () {
-    return "<h1>Games</h1>";
-});
+Route::get('/admin/games', [GameController::class, 'index']->namespace('admin.games.index')
+);
 
 // Individual game pages
 Route::get('/admin/games/{slug}', function ($game) {
