@@ -9,6 +9,12 @@
         @csrf
         @method('DELETE')
     </form>
+    <script>
+        document.getElementById('delete-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to delete this game?')) {
+                document.getElementById('delete-form').submit();
+            }
+        });
     <p>{{ $game->description }}</p>
     <p>Author at:
     {{ $game->author->username }}</p>

@@ -36,3 +36,8 @@ Route::get('/admin/users/{user}', [UserController::class, 'show']);
 Route::get('test',function(){
     return User::find(1)->scores;
 });
+
+// block user
+Route::put('/admin/users/{user}/block', [UserController::class, 'block']);
+// unblock user
+Route::put('/admin/users/{user}/unblock', [UserController::class, 'unblock']); 
