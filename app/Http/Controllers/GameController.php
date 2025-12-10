@@ -30,5 +30,4 @@ class GameController extends Controller
         $game->delete();
         return redirect()->route('admin.games.index')->with('success','Game successfully deleted ');
     }
-    
 }
